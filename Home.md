@@ -4,6 +4,5 @@ This is a small C library for cryptographic signatures with ed25519 and diffie-h
 
 ## Table of contents
 - [[Build and Install]]
-- [[Compile against libeddsa]]
 - [[Signatures with Ed25519]]
 - [[Key-Exchange with X25519]]
