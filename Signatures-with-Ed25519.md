@@ -5,15 +5,15 @@ libeddsa has three functions for dealing with ed25519 signatures:
 ```C
 #include <eddsa.h>
 
-void eddsa_genpub(uint8_t pub[32],
+void ed25519_genpub(uint8_t pub[32],
                   const uint8_t sec[32]);
 
-void eddsa_sign(uint8_t sig[64],
+void ed25519_sign(uint8_t sig[64],
                 const uint8_t sec[32],
                 const uint8_t pub[32],
                 const uint8_t *data, size_t len);
 
-bool eddsa_verify(const uint8_t sig[64],
+bool ed25519_verify(const uint8_t sig[64],
                   const uint8_t pub[32],
                   const uint8_t *data, size_t len);
 ```
@@ -24,14 +24,14 @@ Secret-key as well as public-keys are 32 byte arrays. You generate a secret key 
 
 The corresponding public-key *pub* is than derived from *sec* by calling eddsa_genpub:
 ```C
-eddsa_genpub(pub, sec);
+ed25519_genpub(pub, sec);
 ```
 
 ## Signing
 
 A ed25519 signature is encoded into a 64 byte array. Given the secret key *sec* as well as the corresponding public-key *pub* the message *msg* of length *len* is signed by:
 ```C
-eddsa_sign(sig, sec, pub, msg, len);
+ed25519_sign(sig, sec, pub, msg, len);
 ```
 
 
@@ -39,7 +39,7 @@ eddsa_sign(sig, sec, pub, msg, len);
 
 For verification of a message *msg* of length *len* the signature *sig* and the public-key used for signing *pub* are needed:
 ```C
-if (eddsa_verify(sig, pub, msg, len)) {
+if (ed25519_verify(sig, pub, msg, len)) {
     /* signature is good */
 } else {
     /* signature is bad */
